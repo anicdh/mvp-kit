@@ -1,0 +1,20 @@
+# Lefthook — Git hooks (MVP LITE MODE)
+# Install: npm i -D lefthook && npx lefthook install
+#
+# Lite mode: chỉ format code khi commit để commit/push gần như tức thì.
+# typecheck / build / conventional-commit đã được CẮT khỏi hook — chạy tay khi cần:
+#   cd frontend && npx tsc --noEmit
+#   cd api && npx tsc --noEmit
+#   npm run build
+# Bản full (typecheck + build + conventional-commit) lưu ở lefthook.full.yml để bật lại sau.
+
+pre-commit:
+  parallel: true
+  commands:
+    biome-check:
+      glob: "*.{ts,tsx,js,jsx,json}"
+      run: npx @biomejs/biome check --no-errors-on-unmatched {staged_files}
+      stage_fixed: true
+      skip:
+        - merge
+        - rebase

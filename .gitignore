@@ -1,0 +1,59 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+
+# Rust (nestjs-rust profile — /jobs is created by /setup from /templates/jobs-rust)
+jobs/target/
+
+# Go (go-only profile)
+backend-go/bin/
+backend-go/tmp/
+
+# Python (python-only profile)
+backend-python/__pycache__/
+backend-python/**/__pycache__/
+*.pyc
+backend-python/.venv/
+backend-python/dist/
+backend-python/*.egg-info/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Testing
+coverage/
+
+# Prisma
+api/prisma/*.db
+
+# Docker
+docker-compose.override.yml
+
+# Materials — local only, not committed to repo
+materials/*
+!materials/README.md
+!materials/.gitkeep

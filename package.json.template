@@ -1,0 +1,19 @@
+{
+  "name": "__PROJECT_NAME__",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": ["frontend", "api", "shared"],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w api\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w api && npm run build -w frontend",
+    "test": "npm run test -w api && npm run test -w frontend",
+    "lint": "npx @biomejs/biome check .",
+    "lint:fix": "npx @biomejs/biome check --write .",
+    "typecheck": "npm run typecheck -w api && npm run typecheck -w frontend",
+    "sync:components": "bash scripts/sync-components.sh"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "@biomejs/biome": "^2.4.10"
+  }
+}

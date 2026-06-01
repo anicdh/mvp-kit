@@ -1,0 +1,12 @@
+{
+  "hooks": {},
+  "permissions": {
+    "allow": [
+      "Bash(npx shadcn@latest add *)",
+      "Bash(npm install*)",
+      "Bash(npx prisma *)",
+      "Bash(docker-compose *)",
+      "Bash(bash scripts/*)"
+    ]
+  }
+}
